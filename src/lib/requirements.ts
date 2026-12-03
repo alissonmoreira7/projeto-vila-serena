@@ -1,0 +1,56 @@
+export interface Req { id: string; text: string; where: string; path?: string }
+
+export const RF: Req[] = [
+  { id: 'RF-001', text: 'Registrar encomenda pelo código impresso no pacote (leitura pela câmera ou digitação).', where: 'Portaria › Registrar encomenda', path: '/portaria/registrar' },
+  { id: 'RF-002', text: 'Associar a encomenda a um apartamento e mostrar os moradores da unidade.', where: 'Portaria › Registrar encomenda', path: '/portaria/registrar' },
+  { id: 'RF-003', text: 'Registrar a transportadora/plataforma quando disponível, sem dados do entregador.', where: 'Portaria › Registrar encomenda', path: '/portaria/registrar' },
+  { id: 'RF-004', text: 'Data e hora de recebimento gravadas automaticamente, sem edição.', where: 'Portaria › Registrar encomenda', path: '/portaria/registrar' },
+  { id: 'RF-005', text: 'Indicar a lacuna numerada; mapa livre/ocupada; bloqueia lacuna de outro apto.', where: 'Portaria › Registrar e Lacunas', path: '/portaria/lacunas' },
+  { id: 'RF-006', text: 'Consultar a localização por código, apartamento ou morador.', where: 'Portaria › Buscar e histórico', path: '/portaria/encomendas' },
+  { id: 'RF-007', text: 'Ver recebidas, pendentes e entregues, com histórico imutável.', where: 'Portaria › Buscar e histórico', path: '/portaria/encomendas' },
+  { id: 'RF-008', text: 'Notificar o morador somente após cadastro, foto e lacuna.', where: 'Morador › Avisos', path: '/morador/avisos' },
+  { id: 'RF-009', text: 'Avisos por App, WhatsApp, SMS e/ou e-mail para todos os moradores ativos.', where: 'Morador › Avisos', path: '/morador/avisos' },
+  { id: 'RF-010', text: 'Autenticação individual; morador vê apenas o próprio apartamento.', where: 'Login e Morador', path: '/login' },
+  { id: 'RF-011', text: 'Titular cadastra, edita e desvincula dependentes; dependente não remove o titular.', where: 'Morador › Família', path: '/morador/familia' },
+  { id: 'RF-012', text: 'Validar retirada por QR Code ou token; recusa credencial de outra unidade.', where: 'Portaria › Entregar', path: '/portaria/entregar' },
+  { id: 'RF-013', text: 'Titular gera e compartilha token de uso único para uma encomenda, com validade.', where: 'Morador › Autorizar retirada', path: '/morador/autorizar' },
+  { id: 'RF-014', text: 'Token invalidado após o uso ou a expiração.', where: 'Portaria › Entregar', path: '/portaria/entregar' },
+  { id: 'RF-015', text: 'Após validar, mostrar a encomenda e o número da lacuna.', where: 'Portaria › Entregar', path: '/portaria/entregar' },
+  { id: 'RF-016', text: 'Concluir a retirada: status Entregue, data/hora de saída e lacuna liberada.', where: 'Portaria › Entregar', path: '/portaria/entregar' },
+  { id: 'RF-017', text: 'Foto da encomenda na triagem e na entrega (nunca de pessoas).', where: 'Registrar, Entregar, Retirada manual', path: '/portaria/registrar' },
+  { id: 'RF-018', text: 'Bloquear a baixa sem a foto de entrega.', where: 'Portaria › Entregar', path: '/portaria/entregar' },
+  { id: 'RF-019', text: 'Interface da portaria com botões grandes para cadastrar, alocar, consultar, validar e dar baixa.', where: 'Portaria (sidebar)', path: '/portaria' },
+  { id: 'RF-020', text: 'Interface responsiva/PWA para moradores consultarem, gerenciarem dependentes e gerarem tokens.', where: 'Morador (app instalável)', path: '/morador' },
+  { id: 'RF-021', text: 'Suporte e bloqueio emergencial por perda ou roubo, revogando QR Code e tokens.', where: 'Morador › Segurança', path: '/morador/seguranca' },
+]
+
+export const RNF: Req[] = [
+  { id: 'RNF-001', text: 'Disponibilidade: operação contínua (PWA com cache e modo offline).', where: 'App inteiro' },
+  { id: 'RNF-002', text: 'Usabilidade: poucos passos e pouca digitação na portaria.', where: 'Portaria' },
+  { id: 'RNF-003', text: 'Acessibilidade operacional: comandos claros e botões grandes.', where: 'Portaria' },
+  { id: 'RNF-004', text: 'Compatibilidade com navegadores atuais, celulares e tablets.', where: 'App inteiro' },
+  { id: 'RNF-005', text: 'Responsividade da interface do morador.', where: 'Morador' },
+  { id: 'RNF-006', text: 'Controle de acesso por perfil (portaria, titular, dependente, terceiro via token).', where: 'Rotas e regras do store' },
+  { id: 'RNF-007', text: 'Nenhum dado pessoal de entregadores é pedido ou guardado.', where: 'Portaria › Registrar' },
+  { id: 'RNF-008', text: 'Tokens de uso único, vinculados à encomenda e sem reuso.', where: 'Tokens / Entregar' },
+  { id: 'RNF-009', text: 'Integridade e rastreabilidade: linha do tempo por encomenda.', where: 'Detalhe da encomenda' },
+  { id: 'RNF-010', text: 'Confiabilidade: fotos associadas a cada encomenda, sem exclusão.', where: 'Detalhe da encomenda' },
+  { id: 'RNF-011', text: 'Offline na portaria com armazenamento local e sincronização automática.', where: 'Sidebar › Simular queda de internet' },
+  { id: 'RNF-012', text: 'Desempenho: operações locais e instantâneas.', where: 'App inteiro' },
+  { id: 'RNF-013', text: 'Infraestrutura em nuvem (simulada no protótipo pelo estado "Conectado à nuvem").', where: 'Sidebar' },
+  { id: 'RNF-014', text: 'Uso da câmera para ler QR Code e etiquetas e para fotografar.', where: 'Registrar / Entregar' },
+  { id: 'RNF-015', text: 'Manutenibilidade: código em módulos (telas, componentes, regras, dados).', where: 'src/' },
+]
+
+export const US: { id: string; title: string; test: string; path: string }[] = [
+  { id: 'US-001', title: 'Cadastro simplificado e triagem fotográfica', test: 'Tente salvar sem foto: recusado. Com foto: aceito.', path: '/portaria/registrar' },
+  { id: 'US-002', title: 'Alocação em lacunas numeradas', test: 'Escolha o Apto 302 e toque na Lacuna 3 (Apto 104): recusado.', path: '/portaria/registrar' },
+  { id: 'US-003', title: 'Aviso só após a triagem', test: 'Registre para o 302 e entre como Camila ou Lucas: o aviso aparece.', path: '/morador/avisos' },
+  { id: 'US-004', title: 'Gestão de dependentes', test: 'Como Lucas, tente remover Camila: recusado.', path: '/morador/familia' },
+  { id: 'US-005', title: 'Retirada com QR Code e foto', test: 'Use VS104-MAR1 a partir do pacote A11 (Apto 302): recusado. Sem foto final: recusado.', path: '/portaria/entregar' },
+  { id: 'US-006', title: 'Token de uso único', test: 'Use TK-7QH4MZ uma vez (aceito) e de novo (recusado). TK-9F2KQP: já usado.', path: '/portaria/entregar' },
+  { id: 'US-007', title: 'Retirada manual em contingência', test: 'Tente concluir sem escolher o morador: recusado.', path: '/portaria/contingencia' },
+  { id: 'US-008', title: 'Operação offline', test: 'Clique em "Simular queda de internet", registre 2 pacotes e reconecte.', path: '/portaria/registrar' },
+  { id: 'US-009', title: 'Bloqueio emergencial', test: 'Como Camila, bloqueie e depois valide VS302-CAM1 na portaria: alerta.', path: '/morador/seguranca' },
+  { id: 'US-010', title: 'Auditoria do histórico', test: 'Filtre pelo Apto 302 no último mês e abra uma encomenda: fotos e linha do tempo, sem excluir.', path: '/portaria/encomendas' },
+]
