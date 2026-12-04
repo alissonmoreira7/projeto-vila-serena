@@ -84,7 +84,7 @@ export default function Login() {
           <h1 className="display text-[40px] font-semibold leading-[1.04]">
             Cada encomenda no lugar certo, do portão até a sua mão.
           </h1>
-          <p className="mt-4 text-[15.5px] leading-relaxed text-white/60">
+          <p className="mt-4 text-[15.5px] leading-relaxed text-white/90">
             Registro com foto, lacunas numeradas, aviso só quando o pacote já está guardado e retirada com QR Code ou token de uso único.
           </p>
         </div>

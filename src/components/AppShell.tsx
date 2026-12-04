@@ -23,14 +23,14 @@ function ConnectionPanel() {
   const setSimOffline = useStore((s) => s.setSimOffline)
 
   return (
-    <div className={cx('rounded-2xl px-3.5 py-3', online ? 'bg-white/10' : 'bg-white text-warn')}>
+    <div className={cx('rounded-2xl px-3.5 py-3', online ? 'bg-black/15' : 'bg-white text-warn')}>
       <div className="flex items-center gap-2 text-[13px] font-semibold">
         <span className={cx('size-2 rounded-full', online ? 'bg-[#7ee2c4]' : 'bg-warn')} />
         {online ? 'Conectado' : 'Sem internet'}
-        {online ? <Wifi size={14} className="ml-auto opacity-60" /> : <WifiOff size={14} className="ml-auto" />}
+        {online ? <Wifi size={14} className="ml-auto" /> : <WifiOff size={14} className="ml-auto" />}
       </div>
       {(pending > 0 || !online) && (
-        <p className={cx('mt-0.5 pl-4 text-[12px] leading-snug', online ? 'text-white/70' : 'text-warn/80')}>
+        <p className={cx('mt-0.5 pl-4 text-[12px] leading-snug', online ? 'text-white/90' : 'text-warn/80')}>
           {online
             ? <span className="inline-flex items-center gap-1"><RefreshCw size={11} className="animate-spin" /> Sincronizando {pending}…</span>
             : pending ? `${pending} item(ns) aguardando envio.` : 'Registros salvos no aparelho.'}
@@ -40,7 +40,7 @@ function ConnectionPanel() {
         onClick={() => setSimOffline(!simOffline)}
         disabled={!netOnline}
         className={cx('focus-ring mt-1 pl-4 text-[12px] font-medium underline-offset-2 hover:underline disabled:opacity-50',
-          online ? 'text-white/70 hover:text-white' : 'text-warn')}
+          online ? 'text-white/90 hover:text-white' : 'text-warn')}
       >
         {simOffline ? 'Restabelecer conexão' : 'Simular queda de internet'}
       </button>
@@ -63,7 +63,7 @@ function SidebarContent({ nav, user, extra, onNavigate }: {
           <NavLink key={n.to} to={n.to} end={n.end} onClick={onNavigate}
             className={({ isActive }) => cx(
               'focus-ring group relative flex h-12 items-center gap-3 rounded-l-[18px] pl-4 pr-5 text-[14.5px] transition-colors',
-              isActive ? 'nav-tab bg-paper font-semibold text-sidebar' : 'font-medium text-white/80 hover:text-white',
+              isActive ? 'nav-tab bg-paper font-semibold text-sidebar' : 'font-medium text-white/90 hover:text-white',
             )}>
             <span className="shrink-0">{n.icon}</span>
             <span className="flex-1 truncate">{n.label}</span>
@@ -77,16 +77,16 @@ function SidebarContent({ nav, user, extra, onNavigate }: {
         {extra}
         <ConnectionPanel />
         <NavLink to="/requisitos" onClick={onNavigate}
-          className="focus-ring flex items-center gap-2 rounded-lg px-2 py-1.5 text-[12.5px] font-medium text-white/70 hover:text-white">
+          className="focus-ring flex items-center gap-2 rounded-lg px-2 py-1.5 text-[12.5px] font-medium text-white/90 hover:text-white">
           <FileText size={14} /> Requisitos
         </NavLink>
         <div className="flex items-center gap-3 border-t border-white/15 pt-3.5">
           <div className="min-w-0 flex-1">
             <p className="truncate text-[13.5px] font-semibold">{user.name}</p>
-            <p className="truncate text-[12px] text-white/65">{user.subtitle}</p>
+            <p className="truncate text-[12px] text-white/90">{user.subtitle}</p>
           </div>
           <button onClick={() => { logout(); navigate('/login') }} title="Sair" aria-label="Sair"
-            className="focus-ring grid size-8 place-items-center rounded-lg text-white/70 hover:bg-white/10 hover:text-white">
+            className="focus-ring grid size-8 place-items-center rounded-lg text-white/90 hover:bg-white/10 hover:text-white">
             <LogOut size={16} />
           </button>
         </div>
@@ -131,7 +131,7 @@ export function AppShell({ nav, user, extra, bottomNav }: {
           <div className="anim-fade absolute inset-0 bg-ink/40" onClick={() => setOpen(false)} />
           <aside className="anim-slide absolute inset-y-0 left-0 w-[284px] max-w-[85vw] bg-sidebar shadow-2xl">
             <button onClick={() => setOpen(false)} aria-label="Fechar menu"
-              className="focus-ring absolute right-3 top-5 z-10 grid size-8 place-items-center rounded-lg text-white/80 hover:bg-white/10"><X size={18} /></button>
+              className="focus-ring absolute right-3 top-5 z-10 grid size-8 place-items-center rounded-lg text-white/90 hover:bg-white/10"><X size={18} /></button>
             <SidebarContent nav={nav} user={user} extra={extra} onNavigate={() => setOpen(false)} />
           </aside>
         </div>

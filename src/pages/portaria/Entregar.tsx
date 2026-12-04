@@ -170,7 +170,7 @@ export default function Entregar() {
           <DemoCredentials onPick={(c) => { setInput(c); validate(c) }} />
         </div>
 
-        <Card className={cx(!check && 'opacity-60')}>
+        <Card>
           <CardHeader title="2. Buscar pacote e fotografar"
             description={check ? undefined : 'Disponível depois da validação.'}
             action={check && <Button size="sm" variant="ghost" icon={<RotateCcw size={14} />} onClick={() => restart()}>Recomeçar</Button>} />

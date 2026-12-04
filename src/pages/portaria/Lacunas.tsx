@@ -133,9 +133,9 @@ export default function Lacunas() {
       <Card className="overflow-hidden">
         <div className="px-5 pt-5 sm:px-6">
           <Segmented value={filter} onChange={(v) => { setFilter(v); setOpen(null) }} options={[
-            { value: 'todas', label: <>Todas <span className="font-plate ml-1 opacity-60">{slots.length}</span></> },
-            { value: 'livres', label: <>Livres <span className="font-plate ml-1 opacity-60">{slots.length - occupied}</span></> },
-            { value: 'ocupadas', label: <>Ocupadas <span className="font-plate ml-1 opacity-60">{occupied}</span></> },
+            { value: 'todas', label: <>Todas <span className="font-plate ml-1">{slots.length}</span></> },
+            { value: 'livres', label: <>Livres <span className="font-plate ml-1">{slots.length - occupied}</span></> },
+            { value: 'ocupadas', label: <>Ocupadas <span className="font-plate ml-1">{occupied}</span></> },
           ]} />
         </div>
 

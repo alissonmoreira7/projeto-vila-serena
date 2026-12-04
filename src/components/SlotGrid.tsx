@@ -86,7 +86,7 @@ export function SlotGrid({ slots, selected, forApt, onSelect, onBlocked, size = 
               {!free && <Box apt={s.aptId} size={size} tone={same ? 'teal' : 'kraft'} stacked={s.packages.length > 1} />}
               {free && isSel && <Box size={size} ghost />}
               {free && !isSel && (
-                <span className="absolute bottom-2 left-2 text-[11.5px] font-medium text-ok opacity-80 group-hover:opacity-100">Livre</span>
+                <span className="absolute bottom-2 left-2 text-[11.5px] font-medium text-ok">Livre</span>
               )}
               {blocked && (
                 <span className="absolute inset-0 grid place-items-center bg-ink/40 backdrop-grayscale-[.6]">

@@ -1,0 +1,69 @@
+
+ RUN  v5.1.2 C:/Users/aliss/OneDrive/Desktop/projeto-vila-serena
+
+stdout | tests/unit/desempenho.test.ts > Desempenho e estresse (RNF-012) > CT-P-04 estresse: 500 cadastros seguidos em menos de 3 s, sem perda de registro
+CT-P-04: 500 cadastros em 21 ms (0.04 ms cada)
+
+stdout | tests/unit/desempenho.test.ts > Desempenho e estresse (RNF-012) > CT-P-05 carga: 2.000 validações de QR/token em menos de 1 s
+CT-P-05: 2000 validações em 1 ms
+
+ ✓ tests/unit/desempenho.test.ts > Desempenho e estresse (RNF-012) > CT-P-04 estresse: 500 cadastros seguidos em menos de 3 s, sem perda de registro 25ms
+ ✓ tests/unit/desempenho.test.ts > Desempenho e estresse (RNF-012) > CT-P-05 carga: 2.000 validações de QR/token em menos de 1 s 3ms
+ ✓ tests/unit/regras.test.ts > Registro de encomenda (RF-001 a RF-004, US-001) > CT-U-01 RF-001: aceita cadastro completo e gera ID interno 4ms
+ ✓ tests/unit/regras.test.ts > Registro de encomenda (RF-001 a RF-004, US-001) > CT-U-02 RF-001: recusa código vazio ou só com espaços 1ms
+ ✓ tests/unit/regras.test.ts > Registro de encomenda (RF-001 a RF-004, US-001) > CT-U-03 RF-002: recusa apartamento inexistente 1ms
+ ✓ tests/unit/regras.test.ts > Registro de encomenda (RF-001 a RF-004, US-001) > CT-U-04 RF-002: recusa destinatário de outro apartamento 1ms
+ ✓ tests/unit/regras.test.ts > Registro de encomenda (RF-001 a RF-004, US-001) > CT-U-05 RF-017/US-001: recusa cadastro sem foto do volume 0ms
+ ✓ tests/unit/regras.test.ts > Registro de encomenda (RF-001 a RF-004, US-001) > CT-U-06 US-001 crit. 1: exige transportadora/origem 0ms
+ ✓ tests/unit/regras.test.ts > Registro de encomenda (RF-001 a RF-004, US-001) > CT-U-07 RF-004: grava data e hora do recebimento automaticamente 1ms
+ ✓ tests/unit/regras.test.ts > Registro de encomenda (RF-001 a RF-004, US-001) > CT-U-08 RNF-007: encomenda não guarda dados do entregador 1ms
+ ✓ tests/unit/regras.test.ts > Registro de encomenda (RF-001 a RF-004, US-001) > CT-U-09 RF-001: recusa código duplicado ainda aguardando retirada 1ms
+ ✓ tests/unit/regras.test.ts > Lacunas (RF-005, US-002) > CT-U-10 US-002 crit. 1: aloca em lacuna livre e marca como ocupada 1ms
+ ✓ tests/unit/regras.test.ts > Lacunas (RF-005, US-002) > CT-U-11 US-002 crit. 2: recusa lacuna ocupada por outro apartamento 0ms
+ ✓ tests/unit/regras.test.ts > Lacunas (RF-005, US-002) > CT-U-12 US-002: aceita lacuna já ocupada pelo mesmo apartamento 0ms
+ ✓ tests/unit/regras.test.ts > Lacunas (RF-005, US-002) > CT-U-13 valor-limite: medida 0 cm → aceita = false 0ms
+ ✓ tests/unit/regras.test.ts > Lacunas (RF-005, US-002) > CT-U-13 valor-limite: medida 1 cm → aceita = true 0ms
+ ✓ tests/unit/regras.test.ts > Lacunas (RF-005, US-002) > CT-U-13 valor-limite: medida 300 cm → aceita = true 2ms
+ ✓ tests/unit/regras.test.ts > Lacunas (RF-005, US-002) > CT-U-13 valor-limite: medida 301 cm → aceita = false 0ms
+ ✓ tests/unit/regras.test.ts > Lacunas (RF-005, US-002) > CT-U-13 valor-limite: medida -5 cm → aceita = false 0ms
+ ✓ tests/unit/regras.test.ts > Lacunas (RF-005, US-002) > CT-U-14: recusa lacuna com nome repetido 0ms
+ ✓ tests/unit/regras.test.ts > Notificações (RF-008, RF-009, US-003) > CT-U-15 US-003 crit. 2: avisa todos os moradores ativos do apartamento 1ms
+ ✓ tests/unit/regras.test.ts > Notificações (RF-008, RF-009, US-003) > CT-U-16 US-003 crit. 1: não avisa antes de definir a lacuna física 1ms
+ ✓ tests/unit/regras.test.ts > Notificações (RF-008, RF-009, US-003) > CT-U-17 US-003: avisa ao mover da área de transição para uma lacuna 1ms
+ ✓ tests/unit/regras.test.ts > Notificações (RF-008, RF-009, US-003) > CT-U-18 RF-009: aviso leva os canais configurados pelo morador 1ms
+ ✓ tests/unit/regras.test.ts > Família (RF-011, US-004) > CT-U-19 US-004 crit. 1: titular cadastra dependente na própria unidade 1ms
+ ✓ tests/unit/regras.test.ts > Família (RF-011, US-004) > CT-U-20 US-004 crit. 2: dependente não remove o titular 0ms
+ ✓ tests/unit/regras.test.ts > Família (RF-011, US-004) > CT-U-21: titular não gerencia morador de outra unidade 0ms
+ ✓ tests/unit/regras.test.ts > Família (RF-011, US-004) > CT-U-22: desvincular dependente invalida o QR Code dele 1ms
+ ✓ tests/unit/regras.test.ts > Retirada (RF-012 a RF-018, US-005, US-006) > CT-U-23 US-005 crit. 1: QR do próprio apto é aceito 1ms
+ ✓ tests/unit/regras.test.ts > Retirada (RF-012 a RF-018, US-005, US-006) > CT-U-24 US-005 crit. 1: QR de outro apto é recusado 0ms
+ ✓ tests/unit/regras.test.ts > Retirada (RF-012 a RF-018, US-005, US-006) > CT-U-25 US-005 crit. 2: recusa baixa sem foto de entrega 1ms
+ ✓ tests/unit/regras.test.ts > Retirada (RF-012 a RF-018, US-005, US-006) > CT-U-26 RF-016: baixa muda status, grava saída e libera a lacuna 1ms
+ ✓ tests/unit/regras.test.ts > Retirada (RF-012 a RF-018, US-005, US-006) > CT-U-27 US-006 crit. 1: token válido dentro do prazo é aceito 0ms
+ ✓ tests/unit/regras.test.ts > Retirada (RF-012 a RF-018, US-005, US-006) > CT-U-28 RF-014: token já usado é recusado 0ms
+ ✓ tests/unit/regras.test.ts > Retirada (RF-012 a RF-018, US-005, US-006) > CT-U-29 US-006 crit. 2: token expirado é recusado 1ms
+ ✓ tests/unit/regras.test.ts > Retirada (RF-012 a RF-018, US-005, US-006) > CT-U-30 valor-limite: token com validade de 0 h é recusado 0ms
+ ✓ tests/unit/regras.test.ts > Retirada (RF-012 a RF-018, US-005, US-006) > CT-U-30 valor-limite: token com validade de -1 h é recusado 0ms
+ ✓ tests/unit/regras.test.ts > Retirada (RF-012 a RF-018, US-005, US-006) > CT-U-31 RF-013: token só baixa a encomenda para a qual foi gerado 0ms
+ ✓ tests/unit/regras.test.ts > Retirada (RF-012 a RF-018, US-005, US-006) > CT-U-32 RF-014: token não pode ser usado duas vezes na baixa 1ms
+ ✓ tests/unit/regras.test.ts > Retirada (RF-012 a RF-018, US-005, US-006) > CT-U-33 RF-013: dependente não gera token para terceiros 0ms
+ ✓ tests/unit/regras.test.ts > Contingência (US-007) > CT-U-34 US-007 crit. 2: recusa baixa manual sem morador 0ms
+ ✓ tests/unit/regras.test.ts > Contingência (US-007) > CT-U-35 US-007 crit. 1: baixa manual registra o operador 0ms
+ ✓ tests/unit/regras.test.ts > Offline (RNF-011, US-008) > CT-U-36 US-008 crit. 1: cadastra sem conexão e guarda o aviso na fila 0ms
+ ✓ tests/unit/regras.test.ts > Offline (RNF-011, US-008) > CT-U-37 US-008: ao reconectar sincroniza e envia os avisos 1ms
+ ✓ tests/unit/regras.test.ts > Bloqueio emergencial (RF-021, US-009) > CT-U-38 US-009 crit. 1: QR do celular bloqueado é recusado com alerta 1ms
+ ✓ tests/unit/regras.test.ts > Bloqueio emergencial (RF-021, US-009) > CT-U-39 US-009 crit. 2: bloqueio revoga os tokens ativos da unidade 1ms
+ ✓ tests/unit/regras.test.ts > Bloqueio emergencial (RF-021, US-009) > CT-U-40: conta bloqueada não gera token 0ms
+ ✓ tests/unit/regras.test.ts > Cadastro de titular pela portaria > CT-U-41: portaria cadastra titular em apto sem titular 1ms
+ ✓ tests/unit/regras.test.ts > Cadastro de titular pela portaria > CT-U-42: recusa segundo titular no mesmo apto 0ms
+ ✓ tests/unit/regras.test.ts > Cadastro de titular pela portaria > CT-U-43 e-mail inválido "tiago@" é recusado 0ms
+ ✓ tests/unit/regras.test.ts > Cadastro de titular pela portaria > CT-U-43 e-mail inválido "tiago.com" é recusado 0ms
+ ✓ tests/unit/regras.test.ts > Cadastro de titular pela portaria > CT-U-43 e-mail inválido "" é recusado 0ms
+ ✓ tests/unit/regras.test.ts > Cadastro de titular pela portaria > CT-U-44 valor-limite: celular com 9 dígitos é recusado, com 10 é aceito 0ms
+ ✓ tests/unit/regras.test.ts > Cadastro de titular pela portaria > CT-U-45 RNF-006: morador não cadastra titular 0ms
+
+ Test Files  2 passed (2)
+      Tests  54 passed (54)
+   Start at  22:25:08
+   Duration  363ms (import 47%, tests 32%, transform 15%, worker 6%)
+

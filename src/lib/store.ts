@@ -131,6 +131,10 @@ export const useStore = create<State>()(
         return list.length
       }
 
+      const notifyArrival = (p: Pkg, slotId: number) =>
+        notifyApt(p.aptId, 'chegada', `Encomenda ${p.carrier} na portaria`,
+          `${p.recipientName ? `Para ${p.recipientName}. ` : ''}O pacote ${p.id} já está guardado na Lacuna ${slotId}. Pode descer para retirar.`, p.id)
+
       const pushAlert = (kind: PortariaAlert['kind'], title: string, body: string) =>
         set((s) => ({ alerts: [{ id: uid('a'), kind, title, body, at: Date.now(), seen: false }, ...s.alerts] }))
 
@@ -167,6 +171,7 @@ export const useStore = create<State>()(
           const s = get()
           const clean = code.trim().toUpperCase()
           if (!clean) return fail('Informe o código do pacote (leitura pela câmera ou digitação).')
+          if (!carrier.trim()) return fail('Informe a transportadora ou plataforma de origem.')
           if (!s.apartments.some((a) => a.id === aptId)) return fail('Selecione um apartamento cadastrado.')
           const recipient = recipientId ? s.residents.find((r) => r.id === recipientId && r.active) : undefined
           if (recipientId && (!recipient || recipient.aptId !== aptId)) return fail('O morador escolhido não pertence a esse apartamento.')
@@ -181,7 +186,7 @@ export const useStore = create<State>()(
           const pkg: Pkg = {
             id: `A${String(seq).padStart(2, '0')}`,
             code: clean,
-            carrier: carrier || 'Não informada',
+            carrier: carrier.trim(),
             aptId,
             recipientId: recipient?.id,
             recipientName: recipient?.name,
@@ -202,9 +207,9 @@ export const useStore = create<State>()(
               ...s.log,
             ],
           })
-          // RF-008: o aviso só é gerado aqui, depois de código + apto + foto + lacuna
-          notifyApt(aptId, 'chegada', `Encomenda ${pkg.carrier} na portaria`,
-            `${recipient ? `Para ${recipient.name}. ` : ''}O pacote ${pkg.id} já está guardado ${where}. Pode descer para retirar.`, pkg.id)
+          // RF-008 / US-003: o aviso só sai depois de código + apto + foto + lacuna física.
+          // Na área de transição o aviso espera a alocação em uma lacuna (moveToSlot).
+          if (slotId != null) notifyArrival(pkg, slotId)
           return ok(pkg)
         },
 
@@ -237,7 +242,8 @@ export const useStore = create<State>()(
             packages: s.packages.map((x) => (x.id === pkgId ? { ...x, slotId } : x)),
             log: [logEvent(`Moveu ${pkgId} para a Lacuna ${slotId}`, operator(), pkgId), ...s.log],
           })
-          notifyApt(p.aptId, 'chegada', `Encomenda ${p.id} mudou de lugar`, `Agora está na Lacuna ${slotId}.`, p.id)
+          if (p.slotId == null) notifyArrival({ ...p, slotId }, slotId)
+          else notifyApt(p.aptId, 'chegada', `Encomenda ${p.id} mudou de lugar`, `Agora está na Lacuna ${slotId}.`, p.id)
           return ok(undefined)
         },
 
@@ -315,6 +321,8 @@ export const useStore = create<State>()(
           if (method === 'token') {
             token = s.tokens.find((t) => t.code === tokenCode)
             if (!token || tokenStatus(token) !== 'ativo') return fail('Token inválido, usado ou expirado.')
+            if (pkgIds.length !== 1 || pkgIds[0] !== token.packageId)
+              return fail(`Este token autoriza somente a encomenda ${token.packageId}.`)
             deliveredTo = `${token.recipientName}, terceiro autorizado`
           }
           if (!photoOut) return fail('A foto de entrega é obrigatória para concluir a baixa.')
@@ -426,6 +434,7 @@ export const useStore = create<State>()(
           if (!pkg || pkg.aptId !== r.aptId) return fail('Escolha uma encomenda do seu apartamento.')
           if (pkg.status !== 'aguardando') return fail('Essa encomenda já foi retirada.')
           if (!recipientName.trim()) return fail('Diga quem vai retirar (nome ou apelido).')
+          if (!Number.isFinite(hours) || hours <= 0 || hours > 72) return fail('A validade do token deve ser de 1 a 72 horas.')
           const at = Date.now()
           const token: Token = {
             code: `TK-${randomCode(6)}`, packageId: pkgId, aptId: r.aptId, createdBy: r.id, recipientName: recipientName.trim(),

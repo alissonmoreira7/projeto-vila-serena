@@ -1,0 +1,462 @@
+{
+  "rodada": "rodada-3",
+  "executadoEm": "2026-12-04T01:26:35.281Z",
+  "results": [
+    {
+      "id": "CT-S-01",
+      "req": "RNF-006",
+      "titulo": "Login da portaria abre o painel",
+      "esperado": "Painel da portaria exibido",
+      "obtido": "URL: /portaria",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-01.png"
+    },
+    {
+      "id": "CT-S-02",
+      "req": "RNF-006",
+      "titulo": "Rota da portaria sem login volta ao login",
+      "esperado": "Redireciona para /login",
+      "obtido": "Redirecionou para /login",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-02.png"
+    },
+    {
+      "id": "CT-S-03",
+      "req": "US-001 / RF-017",
+      "titulo": "Cadastro sem foto é recusado",
+      "esperado": "Recusa com aviso sobre a foto",
+      "obtido": "Cadastro incompleto\n\nRecusado: tire a foto do volume antes de salvar.",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-03.png"
+    },
+    {
+      "id": "CT-S-04",
+      "req": "US-002 crit. 2",
+      "titulo": "Lacuna ocupada por outro apto é recusada",
+      "esperado": "Lacuna 3 (Apto 104) recusada para o Apto 302",
+      "obtido": "Cadastro incompleto\n\nRecusado: tire a foto do volume antes de salvar. | Lacuna 3 recusada\n\nEstá ocupada pelo Apto 104. Escolha uma lacuna livre.",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-04.png"
+    },
+    {
+      "id": "CT-S-05",
+      "req": "US-001 / US-002 crit. 1",
+      "titulo": "Cadastro completo com foto e lacuna livre",
+      "esperado": "Encomenda registrada na Lacuna 12",
+      "obtido": "Encomenda registrada · Lacuna 12",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-05.png"
+    },
+    {
+      "id": "CT-S-06",
+      "req": "US-001 crit. 1 / RF-003",
+      "titulo": "Transportadora \"Outra\" sem nome é recusada",
+      "esperado": "Recusa pedindo a transportadora",
+      "obtido": "Recusou: Cadastro incompleto\n\nInforme o nome da transportadora ou escolha \"Não informada\".",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-06.png"
+    },
+    {
+      "id": "CT-S-07",
+      "req": "RNF-007 / US-001 crit. 2",
+      "titulo": "Tela de cadastro sem campos do entregador",
+      "esperado": "Nenhum campo de CPF, RG ou telefone do entregador",
+      "obtido": "Somente dados do pacote e da unidade",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-07.png"
+    },
+    {
+      "id": "CT-S-08",
+      "req": "RF-004",
+      "titulo": "Data e hora de entrada não editáveis",
+      "esperado": "Campo de data bloqueado",
+      "obtido": "Horário exibido com cadeado, sem campo de edição",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-08.png"
+    },
+    {
+      "id": "CT-S-09",
+      "req": "US-003 crit. 1",
+      "titulo": "Pacote na área de transição não avisa o morador",
+      "esperado": "Nenhum aviso até a alocação na lacuna",
+      "obtido": "0 aviso(s) enviados com o pacote na transição",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-09.png"
+    },
+    {
+      "id": "CT-S-10",
+      "req": "US-008 crit. 1 / RNF-011",
+      "titulo": "Cadastro sem internet fica salvo no aparelho",
+      "esperado": "Mensagem \"Salvo no aparelho\"",
+      "obtido": "A18 guardado em Lacuna 7\n\nSalvo no aparelho. Os avisos saem quando a internet voltar.",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-10.png"
+    },
+    {
+      "id": "CT-S-11",
+      "req": "US-008 crit. 1",
+      "titulo": "Ao reconectar, sincroniza e envia avisos",
+      "esperado": "Mensagem \"Conexão restabelecida\"",
+      "obtido": "A18 guardado em Lacuna 7\n\nSalvo no aparelho. Os avisos saem quando a internet voltar. | Conexão restabelecida\n\n1 registro(s) enviados à nuvem e avisos disparados.",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-11.png"
+    },
+    {
+      "id": "CT-S-12",
+      "req": "RF-005",
+      "titulo": "Nova lacuna sem medidas é recusada",
+      "esperado": "Mensagem \"maior que zero\"",
+      "obtido": "Largura deve ser maior que zero.",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-12.png"
+    },
+    {
+      "id": "CT-S-13",
+      "req": "RF-005",
+      "titulo": "Cadastro de lacuna com medidas",
+      "esperado": "Lacuna 13 aparece na lista",
+      "obtido": "Lacuna 13 · 70 × 55 × 65 cm",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-13.png"
+    },
+    {
+      "id": "CT-S-14",
+      "req": "RF-006",
+      "titulo": "Busca de lacuna pelo nome do morador",
+      "esperado": "Mostra só a Lacuna 03 (Paulo)",
+      "obtido": "03",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-14.png"
+    },
+    {
+      "id": "CT-S-15",
+      "req": "RF-014",
+      "titulo": "Token já usado é recusado",
+      "esperado": "Mensagem \"já utilizado\"",
+      "obtido": "Token já utilizado",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-15.png"
+    },
+    {
+      "id": "CT-S-16",
+      "req": "RF-015",
+      "titulo": "Token válido mostra encomenda e lacuna",
+      "esperado": "Exibe A12 e a Lacuna 3",
+      "obtido": "A12 · Lacuna 03 exibidas",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-16.png"
+    },
+    {
+      "id": "CT-S-17",
+      "req": "US-005 crit. 2 / RF-018",
+      "titulo": "Baixa sem foto de entrega é recusada",
+      "esperado": "Mensagem \"foto da entrega é obrigatória\"",
+      "obtido": "A foto da entrega é obrigatória",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-17.png"
+    },
+    {
+      "id": "CT-S-18",
+      "req": "US-006 crit. 1 / RF-016",
+      "titulo": "Baixa com token e foto conclui a entrega",
+      "esperado": "Mensagem \"Entrega concluída\" e lacuna liberada",
+      "obtido": "Entrega concluída",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-18.png"
+    },
+    {
+      "id": "CT-S-19",
+      "req": "US-006 crit. 2",
+      "titulo": "Mesmo token usado de novo é recusado",
+      "esperado": "Mensagem \"já utilizado\"",
+      "obtido": "Token já utilizado",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-19.png"
+    },
+    {
+      "id": "CT-S-20",
+      "req": "US-005 crit. 1",
+      "titulo": "QR de outro apartamento é recusado",
+      "esperado": "Recusa: Apto 104 não retira do 302",
+      "obtido": "Credencial do Apto 104 não pode retirar encomenda do Apto 302",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-20.png"
+    },
+    {
+      "id": "CT-S-21",
+      "req": "US-005 crit. 1",
+      "titulo": "QR do dependente do mesmo apto é aceito",
+      "esperado": "Mostra Lucas Rocha",
+      "obtido": "Credencial de Lucas Rocha validada",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-21.png"
+    },
+    {
+      "id": "CT-S-22",
+      "req": "US-007 crit. 2",
+      "titulo": "Retirada manual sem morador é recusada",
+      "esperado": "Pede para selecionar o morador",
+      "obtido": "Não é possível concluir\n\nRecusado: selecione qual morador cadastrado está recebendo.",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-22.png"
+    },
+    {
+      "id": "CT-S-23",
+      "req": "US-010 crit. 1",
+      "titulo": "Histórico filtra pelo apartamento",
+      "esperado": "Lista encomendas do Apto 302",
+      "obtido": "Registros do Apto 302 listados",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-23.png"
+    },
+    {
+      "id": "CT-S-24",
+      "req": "US-010 crit. 2 / RF-007",
+      "titulo": "Registro concluído não pode ser excluído",
+      "esperado": "Detalhe sem botão Excluir",
+      "obtido": "Registro imutável, sem opção de excluir",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-24.png"
+    },
+    {
+      "id": "CT-S-25",
+      "req": "Cadastro de morador",
+      "titulo": "Apartamento com titular fica indisponível",
+      "esperado": "Opção 302 desabilitada",
+      "obtido": "Apto 302 desabilitado (titular Camila Rocha)",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-25.png"
+    },
+    {
+      "id": "CT-S-26",
+      "req": "Cadastro de morador",
+      "titulo": "Portaria cadastra titular no Apto 401",
+      "esperado": "Tiago Nunes na lista",
+      "obtido": "Tiago Nunes · Apto 401 · Convite enviado",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-26.png"
+    },
+    {
+      "id": "CT-S-27",
+      "req": "US-003 crit. 2",
+      "titulo": "Dependente recebe o aviso da encomenda",
+      "esperado": "Lucas vê o aviso da Lacuna 12",
+      "obtido": "Aviso \"guardado na Lacuna 12\" exibido",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-27.png"
+    },
+    {
+      "id": "CT-S-28",
+      "req": "US-004 crit. 2",
+      "titulo": "Dependente não remove a titular",
+      "esperado": "Recusa",
+      "obtido": "Ação recusada\n\nRecusado: um morador dependente não pode remover moradores, nem o titular da unidade.",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-28.png"
+    },
+    {
+      "id": "CT-S-29",
+      "req": "RF-010",
+      "titulo": "Morador vê só encomendas do próprio apto",
+      "esperado": "Nenhuma encomenda de outro apto",
+      "obtido": "Somente encomendas do Apto 302",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-29.png"
+    },
+    {
+      "id": "CT-R-01",
+      "req": "RNF-005 / RF-020",
+      "titulo": "Minhas encomendas em tela de 360 px",
+      "esperado": "Sem rolagem horizontal",
+      "obtido": "Largura do conteúdo 360px / tela 360px",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-R-01.png"
+    },
+    {
+      "id": "CT-R-02",
+      "req": "RNF-005 / RF-020",
+      "titulo": "Autorizar retirada em tela de 360 px",
+      "esperado": "Sem rolagem horizontal",
+      "obtido": "Largura do conteúdo 360px / tela 360px",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-R-02.png"
+    },
+    {
+      "id": "CT-R-03",
+      "req": "RNF-005 / RF-020",
+      "titulo": "Minha família em tela de 360 px",
+      "esperado": "Sem rolagem horizontal",
+      "obtido": "Largura do conteúdo 360px / tela 360px",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-R-03.png"
+    },
+    {
+      "id": "CT-R-04",
+      "req": "RNF-005 / RF-020",
+      "titulo": "Segurança em tela de 360 px",
+      "esperado": "Sem rolagem horizontal",
+      "obtido": "Largura do conteúdo 360px / tela 360px",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-R-04.png"
+    },
+    {
+      "id": "CT-S-30",
+      "req": "US-006",
+      "titulo": "Titular gera token pelo celular",
+      "esperado": "Token TK-xxxxxx exibido",
+      "obtido": "Token TK-CCA54Q gerado para Tia Rosa",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-30.png"
+    },
+    {
+      "id": "CT-S-31",
+      "req": "US-009 / RF-021",
+      "titulo": "Bloqueio emergencial pelo celular",
+      "esperado": "Conta bloqueada",
+      "obtido": "Bloqueio ativo, QR Code e tokens revogados",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-31.png"
+    },
+    {
+      "id": "CT-S-32",
+      "req": "US-009 crit. 1",
+      "titulo": "QR do celular bloqueado é recusado com alerta",
+      "esperado": "Recusa e mostra ALERTA",
+      "obtido": "ALERTA: QR Code bloqueado, não entregue o volume",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-32.png"
+    },
+    {
+      "id": "CT-A-01",
+      "req": "RNF-003",
+      "titulo": "Acessibilidade: Painel",
+      "esperado": "Nenhuma violação crítica ou séria (WCAG 2 AA)",
+      "obtido": "0 graves; 0 menores",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-A-01.png"
+    },
+    {
+      "id": "CT-A-02",
+      "req": "RNF-003",
+      "titulo": "Acessibilidade: Registrar encomenda",
+      "esperado": "Nenhuma violação crítica ou séria (WCAG 2 AA)",
+      "obtido": "0 graves; 0 menores",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-A-02.png"
+    },
+    {
+      "id": "CT-A-03",
+      "req": "RNF-003",
+      "titulo": "Acessibilidade: Entregar encomenda",
+      "esperado": "Nenhuma violação crítica ou séria (WCAG 2 AA)",
+      "obtido": "0 graves; 0 menores",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-A-03.png"
+    },
+    {
+      "id": "CT-A-04",
+      "req": "RNF-003",
+      "titulo": "Acessibilidade: Lacunas",
+      "esperado": "Nenhuma violação crítica ou séria (WCAG 2 AA)",
+      "obtido": "0 graves; 0 menores",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-A-04.png"
+    },
+    {
+      "id": "CT-P-01",
+      "req": "RNF-012",
+      "titulo": "Tempo de carregamento: Login",
+      "esperado": "Página pronta em menos de 2 s",
+      "obtido": "Média de 5 cargas: 44 ms (42, 56, 40, 42, 39)",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-P-01.png"
+    },
+    {
+      "id": "CT-P-02",
+      "req": "RNF-012",
+      "titulo": "Tempo de carregamento: Painel",
+      "esperado": "Página pronta em menos de 2 s",
+      "obtido": "Média de 5 cargas: 59 ms (54, 71, 63, 47, 60)",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-P-02.png"
+    },
+    {
+      "id": "CT-P-03",
+      "req": "RNF-012",
+      "titulo": "Tempo de carregamento: Registrar",
+      "esperado": "Página pronta em menos de 2 s",
+      "obtido": "Média de 5 cargas: 39 ms (35, 35, 40, 39, 46)",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-P-03.png"
+    },
+    {
+      "id": "CT-S-33",
+      "req": "Qualidade geral",
+      "titulo": "Sem erros no console durante toda a execução",
+      "esperado": "0 erros de JavaScript",
+      "obtido": "0 erros",
+      "status": "Aprovado",
+      "evidencia": "prints/CT-S-33.png"
+    }
+  ],
+  "axe": [
+    {
+      "id": "CT-A-01",
+      "rota": "/portaria",
+      "violacoes": []
+    },
+    {
+      "id": "CT-A-02",
+      "rota": "/portaria/registrar",
+      "violacoes": []
+    },
+    {
+      "id": "CT-A-03",
+      "rota": "/portaria/entregar",
+      "violacoes": []
+    },
+    {
+      "id": "CT-A-04",
+      "rota": "/portaria/lacunas",
+      "violacoes": []
+    }
+  ],
+  "desempenho": [
+    {
+      "id": "CT-P-01",
+      "rota": "/login",
+      "tempos": [
+        42,
+        56,
+        40,
+        42,
+        39
+      ],
+      "media": 44
+    },
+    {
+      "id": "CT-P-02",
+      "rota": "/portaria",
+      "tempos": [
+        54,
+        71,
+        63,
+        47,
+        60
+      ],
+      "media": 59
+    },
+    {
+      "id": "CT-P-03",
+      "rota": "/portaria/registrar",
+      "tempos": [
+        35,
+        35,
+        40,
+        39,
+        46
+      ],
+      "media": 39
+    }
+  ]
+}

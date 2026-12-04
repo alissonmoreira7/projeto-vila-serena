@@ -11,7 +11,7 @@ import { CARRIERS } from '../../lib/mock'
 import { fmtDateTime, cx } from '../../lib/format'
 import type { Pkg } from '../../lib/types'
 
-type Errors = Partial<Record<'code' | 'apt' | 'photo' | 'slot', string>>
+type Errors = Partial<Record<'carrier' | 'code' | 'apt' | 'photo' | 'slot', string>>
 
 export default function Registrar() {
   const apartments = useStore((s) => s.apartments)
@@ -42,7 +42,7 @@ export default function Registrar() {
   const slots = useMemo(() => buildSlots(slotIds, packages), [slotIds, packages])
   const freeCount = slots.filter((s) => !s.aptId).length
   const aptResidents = residents.filter((r) => r.aptId === aptId && r.active)
-  const effectiveCarrier = carrier === 'Outra' ? otherCarrier.trim() || 'Não informada' : carrier
+  const effectiveCarrier = carrier === 'Outra' ? otherCarrier.trim() : carrier
 
   // Se a lacuna escolhida passou a ser de outro apto ao trocar o apartamento, limpa a escolha
   useEffect(() => {
@@ -57,6 +57,7 @@ export default function Registrar() {
 
   function submit() {
     const e: Errors = {}
+    if (!effectiveCarrier) e.carrier = 'Informe o nome da transportadora ou escolha "Não informada".'
     if (!code.trim()) e.code = 'Leia a etiqueta ou digite o código do pacote.'
     if (!aptId) e.apt = 'Escolha o destinatário (nome do morador ou nº do apto).'
     if (!photo) e.photo = 'Recusado: tire a foto do volume antes de salvar.'
@@ -73,7 +74,8 @@ export default function Registrar() {
     }
     setLast(r.data)
     toast.ok(`${r.data.id} guardado em ${locationLabel(r.data)}`,
-      online ? `Moradores do Apto ${aptId} avisados agora.` : 'Salvo no aparelho. Os avisos saem quando a internet voltar.')
+      r.data.slotId == null ? 'O aviso aos moradores sai quando o pacote for para uma lacuna.'
+        : online ? `Moradores do Apto ${aptId} avisados agora.` : 'Salvo no aparelho. Os avisos saem quando a internet voltar.')
     reset()
   }
 
@@ -91,7 +93,7 @@ export default function Registrar() {
       {last && (
         <Notice tone="ok" icon={<Check size={18} />} className="mb-5"
           title={<>Encomenda <span className="tnum">{last.id}</span> registrada · {locationLabel(last)}</>}>
-          {last.code} · {last.recipientName ? `${last.recipientName}, ` : ''}Apto {last.aptId} · {fmtDateTime(last.receivedAt)}. {last.synced ? 'Aviso enviado aos moradores.' : 'Aviso na fila: será enviado ao reconectar.'}
+          {last.code} · {last.recipientName ? `${last.recipientName}, ` : ''}Apto {last.aptId} · {fmtDateTime(last.receivedAt)}. {last.slotId == null ? 'Aviso sai quando o pacote for para uma lacuna.' : last.synced ? 'Aviso enviado aos moradores.' : 'Aviso na fila: será enviado ao reconectar.'}
         </Notice>
       )}
 
@@ -107,8 +109,10 @@ export default function Registrar() {
                 ))}
               </div>
               {carrier === 'Outra' && (
-                <Input className="mt-2" placeholder="Nome da empresa (opcional)" value={otherCarrier} onChange={(e) => setOtherCarrier(e.target.value)} />
+                <Input className={cx('mt-2', errors.carrier && 'border-danger')} placeholder="Nome da empresa" value={otherCarrier}
+                  onChange={(e) => { setOtherCarrier(e.target.value); setErrors((x) => ({ ...x, carrier: undefined })) }} />
               )}
+              {errors.carrier && <p className="mt-1.5 text-[12.5px] font-medium text-danger">{errors.carrier}</p>}
             </div>
 
             <Field label="Código do pacote" error={errors.code}>

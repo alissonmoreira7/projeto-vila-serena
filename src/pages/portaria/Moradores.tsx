@@ -103,9 +103,9 @@ export default function Moradores() {
       <Card className="overflow-hidden">
         <div className="px-5 pt-5 sm:px-6">
           <Segmented value={filter} onChange={setFilter} options={[
-            { value: 'todos', label: <>Todos <span className="font-plate ml-1 opacity-60">{active.length}</span></> },
-            { value: 'titular', label: <>Titulares <span className="font-plate ml-1 opacity-60">{titulares}</span></> },
-            { value: 'dependente', label: <>Familiares <span className="font-plate ml-1 opacity-60">{active.length - titulares}</span></> },
+            { value: 'todos', label: <>Todos <span className="font-plate ml-1">{active.length}</span></> },
+            { value: 'titular', label: <>Titulares <span className="font-plate ml-1">{titulares}</span></> },
+            { value: 'dependente', label: <>Familiares <span className="font-plate ml-1">{active.length - titulares}</span></> },
           ]} />
         </div>
 

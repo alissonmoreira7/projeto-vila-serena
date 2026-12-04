@@ -13,12 +13,12 @@
   --color-surface: #ffffff;
   --color-ink: #1d2742;        /* texto: ardósia azulada */
   --color-ink-soft: #3b4663;
-  --color-muted: #6c7590;
-  --color-faint: #9ca5ba;
+  --color-muted: #5f6884;
+  --color-faint: #687089;
   --color-line: #e4e9f2;
   --color-line-strong: #d2d9e7;
 
-  --color-sidebar: #3d7bd9;    /* azul: exclusivo da sidebar */
+  --color-sidebar: #2c66c4;    /* azul: exclusivo da sidebar */
 
   --color-accent: #1d2742;     /* destaque no conteúdo: ardósia escura */
   --color-accent-strong: #0f172e;
@@ -28,11 +28,11 @@
   --color-brass: #c3cad8;      /* aro das placas */
   --color-brass-soft: #f1f3f7;
 
-  --color-warn: #b8456f;       /* rosa suave */
+  --color-warn: #a63c63;       /* rosa suave */
   --color-warn-soft: #fde8ef;
-  --color-danger: #c9374a;
+  --color-danger: #b02e3d;
   --color-danger-soft: #fdecee;
-  --color-ok: #1f8468;         /* menta */
+  --color-ok: #18765d;         /* menta */
   --color-ok-soft: #dff5ee;
   --color-info: #5b50c9;       /* lavanda */
   --color-info-soft: #eeebfd;
